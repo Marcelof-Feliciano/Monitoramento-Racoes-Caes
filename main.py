@@ -1,15 +1,4 @@
-"""main.py — o coração do projeto.
-
-Fluxo a cada execução:
-  1. Lê config.json (a lista de produtos e fontes).
-  2. Para cada fonte, chama o scraper certo (petz/petlove/cobasi).
-  3. Grava UMA linha por fonte no storage/historico.csv, com data, status etc.
-
-Regras de robustez:
-  - Um site que falha NÃO derruba os outros (cada coleta é isolada).
-  - Preço "sem valor" vira vazio + status; NUNCA 0.
-  - O arquivo de histórico só cresce (append) — é a sua série temporal.
-"""
+"""main.py — coleta os precos e grava no historico; depois dispara alertas."""
 import csv
 import json
 import os
@@ -22,34 +11,26 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "scrapers"))
 import petz
 import petlove
 import cobasi
+import alertas
 from base import Resultado, ERRO_EXTRACAO
 
-# Mapa: nome do site no config -> módulo que sabe raspar aquele site
-SCRAPERS = {
-    "petz": petz,
-    "petlove": petlove,
-    "cobasi": cobasi,
-}
+SCRAPERS = {"petz": petz, "petlove": petlove, "cobasi": cobasi}
 
 RAIZ = os.path.dirname(__file__)
 CONFIG = os.path.join(RAIZ, "config.json")
 HISTORICO = os.path.join(RAIZ, "storage", "historico.csv")
-
 COLUNAS = ["data_hora", "produto_id", "site", "sku", "url", "preco", "preco_de", "status", "obs"]
 
 
-def identificar_sku(site: str, url: str) -> str:
-    """Extrai o identificador único do produto na URL de cada site."""
+def identificar_sku(site, url):
     if site == "petlove":
         m = re.search(r"[?&]sku=([^&]+)", url)
         return m.group(1) if m else ""
-    # petz e cobasi: numero no fim da URL
     m = re.search(r"-(\d+)(?:$|[/?#])", url)
     return m.group(1) if m else ""
 
 
-def linha_do_resultado(produto_id: str, r: Resultado) -> dict:
-    """Monta a linha (dict) que vai pro CSV. preco vazio quando None (nunca 0)."""
+def linha_do_resultado(produto_id, r):
     return {
         "data_hora": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "produto_id": produto_id,
@@ -63,8 +44,7 @@ def linha_do_resultado(produto_id: str, r: Resultado) -> dict:
     }
 
 
-def salvar(linhas: list):
-    """Anexa as linhas ao historico.csv, criando o cabeçalho na 1a vez."""
+def salvar(linhas):
     os.makedirs(os.path.dirname(HISTORICO), exist_ok=True)
     novo = not os.path.exists(HISTORICO)
     with open(HISTORICO, "a", newline="", encoding="utf-8-sig") as f:
@@ -74,11 +54,12 @@ def salvar(linhas: list):
         w.writerows(linhas)
 
 
-def coletar_tudo(config: dict) -> list:
-    """Percorre o config e devolve a lista de linhas coletadas."""
+def coletar_tudo(config):
     linhas = []
+    coletas_por_produto = {}  # para o modulo de alertas
     for produto in config.get("produtos", []):
         pid = produto["produto_id"]
+        coletas_por_produto[pid] = []
         for fonte in produto.get("fontes", []):
             site, url = fonte["site"], fonte["url"]
             modulo = SCRAPERS.get(site)
@@ -87,24 +68,30 @@ def coletar_tudo(config: dict) -> list:
             else:
                 try:
                     r = modulo.coletar(url)
-                except Exception as e:  # blindagem extra: nada derruba a coleta inteira
+                except Exception as e:
                     r = Resultado(site, url, status=ERRO_EXTRACAO, obs=f"excecao: {e}"[:150])
             linhas.append(linha_do_resultado(pid, r))
-    return linhas
+            coletas_por_produto[pid].append(
+                {"site": r.site, "preco": r.preco, "url": r.url, "status": r.status}
+            )
+    return linhas, coletas_por_produto
 
 
 def main():
     with open(CONFIG, encoding="utf-8") as f:
         config = json.load(f)
 
-    linhas = coletar_tudo(config)
-    salvar(linhas)
+    linhas, coletas_por_produto = coletar_tudo(config)
+    salvar(linhas)  # grava o historico ANTES de avaliar alertas (menor-historico ja conta hoje)
 
-    # Resumo no console (útil quando rodar manualmente)
     print(f"[{datetime.now():%Y-%m-%d %H:%M}] {len(linhas)} coleta(s):")
     for l in linhas:
         preco = f"R$ {l['preco']}".replace(".", ",") if l["preco"] else "(sem valor)"
-        print(f"  {l['produto_id']:40} {l['site']:8} {l['status']:14} {preco}")
+        print(f"  {l['produto_id']:42} {l['site']:8} {l['status']:14} {preco}")
+
+    # alertas por e-mail (so dispara o que estiver <= limite no config.json)
+    alertas.processar(config.get("produtos", []), coletas_por_produto)
+
     print(f"Gravado em: {HISTORICO}")
 
 
