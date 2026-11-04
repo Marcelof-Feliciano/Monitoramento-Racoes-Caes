@@ -9,6 +9,12 @@ Regras:
   - Se o menor preco de hoje for o MENOR ja registrado, acrescenta o destaque.
   - Pode repetir todo dia enquanto seguir baixo.
 
+SILENCIO POR PRODUTO (apos uma compra):
+  - Linha opcional no produto do config.json:  "silenciar_ate": "2026-11-25"
+  - Enquanto hoje < essa data: continua COLETANDO, mas NAO envia e-mail do produto.
+  - Quando hoje >= essa data: volta a enviar sozinho (a linha pode ficar; data
+    vencida e ignorada). Produto sem a linha funciona normalmente.
+
 .env (nunca no codigo):
   CONTA_ENVIO=...      SENHA_APP=...      CONTAS_DESTINO=a@x.com, b@y.com
 """
@@ -17,6 +23,7 @@ import os
 import re
 import smtplib
 import ssl
+from datetime import date, datetime
 from email.message import EmailMessage
 from html import escape, unescape
 
@@ -37,6 +44,26 @@ def carregar_env():
             chave, valor = linha.split("=", 1)
             env[chave.strip()] = valor.strip().strip('"').strip("'")
     return env
+
+
+def esta_silenciado(produto, hoje=None):
+    """True se o produto esta em periodo de silencio (hoje < silenciar_ate).
+
+    Aceita a data em 'AAAA-MM-DD'. Data invalida/ausente => nao silencia (fail-safe:
+    na duvida, o e-mail continua funcionando em vez de ficar mudo sem querer).
+    Devolve (silenciado: bool, ate: date|None).
+    """
+    valor = produto.get("silenciar_ate")
+    if not valor:
+        return False, None
+    try:
+        ate = datetime.strptime(str(valor).strip(), "%Y-%m-%d").date()
+    except ValueError:
+        print(f"  [alerta] AVISO: 'silenciar_ate' invalido em {produto.get('produto_id')} "
+              f"('{valor}'). Use AAAA-MM-DD. Ignorando o silencio.")
+        return False, None
+    hoje = hoje or date.today()
+    return (hoje < ate), ate
 
 
 def menor_preco_historico(produto_id):
@@ -155,6 +182,12 @@ def enviar(assunto, corpo_html, env):
 def processar(produtos, coletas_por_produto):
     env = carregar_env()
     for produto in produtos:
+        # 1) respeita o silencio por produto (mas a coleta ja aconteceu antes, no main)
+        silenciado, ate = esta_silenciado(produto)
+        if silenciado:
+            print(f"  [alerta] {produto['produto_id']}: silenciado ate {ate:%d/%m/%Y} — e-mail nao enviado.")
+            continue
+
         coletas = coletas_por_produto.get(produto["produto_id"], [])
         resultado = avaliar(produto, coletas)
         if not resultado:

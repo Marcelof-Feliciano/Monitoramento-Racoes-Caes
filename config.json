@@ -4,6 +4,7 @@
       "produto_id": "royal_golden_retriever_adulto_10kg",
       "nome": "Royal Canin Golden Retriever Adulto 10,1kg",
       "alerta_abaixo_de": 350.00,
+      "silenciar_ate": "2026-11-24",
       "fontes": [
         { "site": "petz",    "url": "https://www.petz.com.br/produto/racao-royal-canin-para-caes-adultos-da-raca-golden-retriever-10-1kg-194370" },
         { "site": "petlove", "url": "https://www.petlove.com.br/racao-royal-canin-para-caes-adultos-da-raca-golden-retriever/p?sku=31027540335" },
@@ -14,6 +15,7 @@
       "produto_id": "premier_hipoalergenico_medio_grande_10kg",
       "nome": "Premier Nutricao Clinica Hipoalergenico Medio e Grande Porte 10,1kg",
       "alerta_abaixo_de": 340.00,
+      "silenciar_ate": "2026-11-24",
       "fontes": [
         { "site": "petz",    "url": "https://www.petz.com.br/produto/racao-premier-nutricao-clinica-hipoalergenico-para-caes-adultos-de-medio-e-grande-porte-10,1kg-156514" },
         { "site": "petlove", "url": "https://www.petlove.com.br/racao-premier-nutricao-clinica-hipoalergenico-para-caes-medio-e-grande-porte/p?sku=2536359" },
@@ -32,8 +34,8 @@
   ],
 
   "_comentarios": {
-    "alerta_abaixo_de": "Dispara e-mail quando o preco em QUALQUER loja fica <= esse valor. Produto sem essa linha nao alerta (ex.: NexGard).",
-    "regra_virgula": "Virgula entre os itens; NENHUMA depois do ultimo.",
-    "cobasi": "URL da Cobasi termina em -NUMERO/p... ; o codigo usa esse NUMERO (productId)."
+    "alerta_abaixo_de": "Dispara e-mail quando o preco em QUALQUER loja fica <= esse valor. Produto sem essa linha nao alerta.",
+    "silenciar_ate": "APOS COMPRAR: adicione a linha  \"silenciar_ate\": \"AAAA-MM-DD\"  no produto. Ate essa data o monitoramento CONTINUA coletando, mas NAO manda e-mail daquele produto. Na data, volta sozinho. Ex.: comprei hoje e quero 20 dias de paz -> ponha a data de 20 dias a frente. Para suspender tudo, ponha a data em todos os produtos. Formato OBRIGATORIO: AAAA-MM-DD (ex.: 2026-11-24).",
+    "regra_virgula": "Virgula entre os itens; NENHUMA depois do ultimo. A linha de cima ganha virgula quando voce poe outra embaixo."
   }
 }
