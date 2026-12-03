@@ -1,0 +1,86 @@
+{
+  "produtos": [
+    {
+      "produto_id": "royal_golden_retriever_adulto_10kg",
+      "nome": "Royal Canin Golden Retriever Adulto 10,1kg",
+      "alerta_abaixo_de": 350.0,
+      "silenciar_ate": "2026-11-24",
+      "fontes": [
+        {
+          "site": "petz",
+          "url": "https://www.petz.com.br/produto/racao-royal-canin-para-caes-adultos-da-raca-golden-retriever-10-1kg-194370"
+        },
+        {
+          "site": "petlove",
+          "url": "https://www.petlove.com.br/racao-royal-canin-para-caes-adultos-da-raca-golden-retriever/p?sku=31027540335"
+        },
+        {
+          "site": "cobasi",
+          "url": "https://www.cobasi.com.br/racao-royal-canin-golden-retriever-caes-adultos-31204602/p?idsku=1204602"
+        }
+      ]
+    },
+    {
+      "produto_id": "premier_hipoalergenico_medio_grande_10kg",
+      "nome": "Premier Nutricao Clinica Hipoalergenico Medio e Grande Porte 10,1kg",
+      "alerta_abaixo_de": 340.0,
+      "silenciar_ate": "2026-11-24",
+      "fontes": [
+        {
+          "site": "petz",
+          "url": "https://www.petz.com.br/produto/racao-premier-nutricao-clinica-hipoalergenico-para-caes-adultos-de-medio-e-grande-porte-10,1kg-156514"
+        },
+        {
+          "site": "petlove",
+          "url": "https://www.petlove.com.br/racao-premier-nutricao-clinica-hipoalergenico-para-caes-medio-e-grande-porte/p?sku=2536359"
+        },
+        {
+          "site": "cobasi",
+          "url": "https://www.cobasi.com.br/racao-premier-nutricao-clinica-hipoalergenico-caes-racas-medio-e-grande-3946109/p?idsku=946109"
+        }
+      ]
+    },
+    {
+      "produto_id": "nexgard_spectra_30a60kg",
+      "nome": "Antipulgas e Vermifugo NexGard Spectra para Caes de 30,1 a 60 kg",
+      "fontes": [
+        {
+          "site": "petz",
+          "url": "https://www.petz.com.br/produto/antipulgas-e-carrapatos-nexgard-spectra-para-caes-de-30-1-a-60kg-166516"
+        },
+        {
+          "site": "petlove",
+          "url": "https://www.petlove.com.br/antipulgas-e-carrapatos-nexgard-spectra-para-caes-de-30-1-a-60-kg/p?sku=2659031"
+        },
+        {
+          "site": "cobasi",
+          "url": "https://www.cobasi.com.br/antipulgas-e-carrapatos-nexgard-spectra-para-caes-30-1-a-60-kg-3992674/p?idsku=992674"
+        }
+      ]
+    },
+    {
+      "produto_id": "zenrelia_15mg_30comp",
+      "nome": "Zenrelia Elanco 15mg para Caes 30 Comprimidos",
+      "fontes": [
+        {
+          "site": "petz",
+          "url": "https://www.petz.com.br/produto/zenrelia-elanco-15-mg-para-caes-30-comprimidos-197576"
+        },
+        {
+          "site": "petlove",
+          "url": "https://www.petlove.com.br/tratamento-dermatologico-elanco-zenrelia-15-mg-para-caes/p?sku=31027542137"
+        },
+        {
+          "site": "cobasi",
+          "url": "https://www.cobasi.com.br/zenrelia-15mg-antialergico-para-cachorro-31153820/p?idsku=1153820"
+        }
+      ]
+    }
+  ],
+  "_comentarios": {
+    "alerta_abaixo_de": "Dispara e-mail quando o preco em QUALQUER loja fica <= esse valor. Produto sem essa linha SO MONITORA, nao envia e-mail (ex.: NexGard, Zenrelia).",
+    "silenciar_ate": "APOS COMPRAR: adicione \"silenciar_ate\": \"AAAA-MM-DD\". Ate essa data continua coletando mas NAO manda e-mail daquele produto. Na data, volta sozinho. Data vencida e ignorada.",
+    "regra_virgula": "Virgula entre os itens; NENHUMA depois do ultimo. A linha de cima ganha virgula quando voce poe outra embaixo.",
+    "ativar_alerta_zenrelia": "Quando quiser receber e-mail do Zenrelia, adicione a linha \"alerta_abaixo_de\": SEU_VALOR (ex.: 450.00) dentro do bloco, apos o campo nome."
+  }
+}

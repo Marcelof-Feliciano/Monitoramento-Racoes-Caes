@@ -1,0 +1,23 @@
+# Segredos (e-mails + senha de app) — NUNCA subir. ESTA LINHA PROTEGE O .env:
+.env
+.env.*
+
+# Logs locais (nao precisam ir pro GitHub)
+logs/
+
+# OBS: a pasta storage/ (historico.csv) agora VAI para o GitHub,
+# serve de backup do historico. A pasta docs/ (index.html) e a pagina publicada.
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -20,7 +20,7 @@ from datetime import datetime
 
 RAIZ = os.path.dirname(__file__)
 HISTORICO = os.path.join(RAIZ, "storage", "historico.csv")
-SAIDA = os.path.join(RAIZ, "storage", "relatorio.html")
+SAIDA = os.path.join(RAIZ, "docs", "index.html")  # docs/index.html = pagina publicada no GitHub Pages
 
 # Cores fixas por site (pra cada site ter sempre a mesma cor no gráfico)
 CORES = {
@@ -105,7 +105,7 @@ def html(produtos):
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="pt-br"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monitor de Rações — Painel</title>
+<title>Monitor de Preço dos Produtos do seu Pet</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <style>
   :root { color-scheme: light; }
@@ -130,7 +130,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 </style></head>
 <body>
 <header>
-  <h1>🐾 Monitor de Rações — Painel de Preços</h1>
+  <h1>🐾 Monitor de Preço dos Produtos do seu Pet</h1>
   <small>Gerado em __GERADO__</small>
 </header>
 <main id="app"></main>
