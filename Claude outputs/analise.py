@@ -14,6 +14,7 @@ Uso:
 import csv
 import json
 import os
+import sys
 import webbrowser
 from collections import defaultdict
 from datetime import datetime
@@ -205,10 +206,12 @@ def main():
         f.write(conteudo)
     print(f"Relatorio gerado: {SAIDA}")
     print(f"Produtos: {len(produtos)} | Leituras validas: {len(linhas)}")
-    try:
-        webbrowser.open("file://" + os.path.abspath(SAIDA))
-    except Exception:
-        pass
+    # Na automacao (run.bat) passamos --no-open para NAO abrir o navegador sozinho.
+    if "--no-open" not in sys.argv:
+        try:
+            webbrowser.open("file://" + os.path.abspath(SAIDA))
+        except Exception:
+            pass
 
 
 if __name__ == "__main__":
